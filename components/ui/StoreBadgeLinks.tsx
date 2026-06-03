@@ -19,6 +19,23 @@ const sizeConfig: Record<
   },
 };
 
+const linkVariantClasses: Record<Variant, string> = {
+  default: cn(
+    'cursor-pointer rounded-lg p-1.5',
+    'ring-1 ring-border-subtle bg-surface-muted/60',
+    'transition-all duration-200 ease-out',
+    'hover:scale-[1.04] hover:bg-hover hover:ring-brand-500/35 hover:shadow-md hover:shadow-brand-600/10',
+    'active:scale-[0.98] active:shadow-sm',
+  ),
+  light: cn(
+    'cursor-pointer rounded-lg p-1.5',
+    'ring-1 ring-white/20 bg-white/5',
+    'transition-all duration-200 ease-out',
+    'hover:scale-[1.04] hover:bg-white/15 hover:ring-white/45 hover:shadow-lg hover:shadow-black/25',
+    'active:scale-[0.98] active:shadow-md',
+  ),
+};
+
 type StoreBadgeLinksProps = {
   size?: Size;
   variant?: Variant;
@@ -45,7 +62,12 @@ export function StoreBadgeLinks({
             href={store.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded"
+            title={store.label}
+            className={cn(
+              'inline-flex shrink-0',
+              linkVariantClasses[variant],
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+            )}
             aria-label={store.alt}
           >
             <Image
