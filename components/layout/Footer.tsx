@@ -11,6 +11,7 @@ import { FiExternalLink } from 'react-icons/fi';
 
 const footerLinks = [
   ...storeLinks.map((store) => ({ label: store.label, href: store.href })),
+  { label: "What's New", href: '/whats-new' },
   { label: 'Privacy', href: PRIVACY_URL },
 ];
 
