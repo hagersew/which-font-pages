@@ -6,36 +6,35 @@ import { HighlightRing } from "@/components/demo/HighlightRing";
 import { InspectCardDemo } from "@/components/demo/InspectCardDemo";
 import { heroDemoInspectData } from "@/content/landing";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { FiMousePointer } from "react-icons/fi";
 
 type DemoPhase = "idle" | "hover" | "inspect" | "copy";
 
-const PHASES: { phase: DemoPhase; duration: number }[] = [
-  { phase: "idle", duration: 800 },
-  { phase: "hover", duration: 1200 },
-  { phase: "inspect", duration: 2000 },
-  { phase: "copy", duration: 1500 },
-];
-
-const CURSOR_POSITIONS: Record<DemoPhase, { x: number; y: number }> = {
-  idle: { x: 60, y: 120 },
-  hover: { x: 48, y: 72 },
-  inspect: { x: 200, y: 180 },
-  copy: { x: 220, y: 280 },
+const PHASE_ORDER: DemoPhase[] = ["idle", "hover", "inspect", "copy"];
+const PHASE_DURATIONS: Record<DemoPhase, number> = {
+  idle: 1000,
+  hover: 1200,
+  inspect: 2000,
+  copy: 1600,
 };
+
+const POSTERS = ["Off Campus", "Dutton Ranch", "Paradise"];
 
 export function HeroDemo() {
   const reduced = useReducedMotion();
-  const [phase, setPhase] = useState<DemoPhase>("idle");
-  const [paused, setPaused] = useState(false);
   const [isMobile, setIsMobile] = useState(() => {
     if (typeof window === "undefined") return false;
     return window.matchMedia("(max-width: 1023px)").matches;
   });
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const phaseIndexRef = useRef(0);
+  const [phase, setPhase] = useState<DemoPhase>("idle");
+  const [cursor, setCursor] = useState({ x: 120, y: 160 });
+
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023px)");
@@ -44,32 +43,54 @@ export function HeroDemo() {
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  const advancePhase = useCallback(() => {
-    phaseIndexRef.current = (phaseIndexRef.current + 1) % PHASES.length;
-    setPhase(PHASES[phaseIndexRef.current].phase);
-  }, []);
+  const animating = !reduced && !isMobile;
 
+  // Phase loop
   useEffect(() => {
-    if (reduced || paused || isMobile) return;
+    if (!animating) return;
+    const timer = setTimeout(() => {
+      setPhase((p) => PHASE_ORDER[(PHASE_ORDER.indexOf(p) + 1) % PHASE_ORDER.length]);
+    }, PHASE_DURATIONS[phase]);
+    return () => clearTimeout(timer);
+  }, [phase, animating]);
 
-    const scheduleNext = () => {
-      const current = PHASES[phaseIndexRef.current];
-      timerRef.current = setTimeout(() => {
-        advancePhase();
-        scheduleNext();
-      }, current.duration);
+  // Cursor targets are measured from real elements, so they stay correct
+  // at any viewport width.
+  useEffect(() => {
+    if (!animating) return;
+
+    const measure = () => {
+      const scene = sceneRef.current;
+      if (!scene) return;
+      const s = scene.getBoundingClientRect();
+      let target = { x: s.width * 0.28, y: s.height * 0.55 };
+
+      if ((phase === "hover" || phase === "inspect") && titleRef.current) {
+        const r = titleRef.current.getBoundingClientRect();
+        target = {
+          x: r.left - s.left + r.width * 0.65,
+          y: r.top - s.top + r.height * 0.65,
+        };
+      } else if (phase === "copy" && panelRef.current) {
+        const r = panelRef.current.getBoundingClientRect();
+        // Aim at the "Copy styles" button in the card footer.
+        target = {
+          x: r.left - s.left + r.width * 0.33,
+          y: r.bottom - s.top - 26,
+        };
+      }
+      setCursor(target);
     };
 
-    scheduleNext();
+    // Wait a frame so newly-mounted elements (panel) have laid out.
+    const raf = requestAnimationFrame(measure);
+    const ro = new ResizeObserver(measure);
+    if (sceneRef.current) ro.observe(sceneRef.current);
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      cancelAnimationFrame(raf);
+      ro.disconnect();
     };
-  }, [reduced, paused, isMobile, advancePhase, phase]);
-
-  const cursor = CURSOR_POSITIONS[phase];
-  const showHighlight = phase === "hover" || phase === "inspect" || phase === "copy";
-  const showCard = phase === "inspect" || phase === "copy";
-  const showCopied = phase === "copy";
+  }, [phase, animating]);
 
   if (isMobile || reduced) {
     return (
@@ -79,62 +100,78 @@ export function HeroDemo() {
           alt="Which Font? extension inspecting typography on a webpage"
           width={800}
           height={500}
-          className="w-full h-auto"
+          className="h-auto w-full"
           priority
         />
       </BrowserMockup>
     );
   }
 
+  const showHighlight = phase !== "idle";
+  const inspecting = phase === "inspect" || phase === "copy";
+  const clicking = phase === "inspect" || phase === "copy";
+
   return (
-    <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <BrowserMockup url="imdb.com/top10">
-        <div className="relative min-h-[340px] p-6">
-          {/* Fake webpage content */}
-          <div className="mb-4 text-xs font-medium uppercase tracking-wider text-stone-400">
+    <BrowserMockup url="imdb.com/top10">
+      <div ref={sceneRef} className="relative flex gap-5 p-6">
+        {/* Fake webpage */}
+        <div className="min-w-0 flex-1">
+          <p className="mb-4 text-xs font-medium uppercase tracking-wider text-stone-400">
             Top 10 on IMDb this week
-          </div>
-          <div className="relative mb-6 inline-block">
+          </p>
+          <div ref={titleRef} className="relative mb-6 inline-block">
             <h3 className="text-2xl font-bold text-white">The Boys</h3>
             <AnimatePresence>
-              {showHighlight && (
-                <HighlightRing className="inset-[-4px]" />
-              )}
+              {showHighlight && <HighlightRing className="inset-[-4px]" />}
             </AnimatePresence>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            {["Off Campus", "Dutton Ranch", "Paradise"].map((title) => (
-              <div
-                key={title}
-                className="rounded-lg bg-white/10 p-3"
-              >
+            {POSTERS.map((title) => (
+              <div key={title} className="rounded-lg bg-white/10 p-3">
                 <div className="mb-2 aspect-[2/3] rounded bg-white/15" />
                 <p className="truncate text-xs text-stone-300">{title}</p>
               </div>
             ))}
           </div>
+        </div>
 
-          <AnimatedCursor
-            x={cursor.x}
-            y={cursor.y}
-            clicking={phase === "inspect"}
-          />
-
-          <AnimatePresence>
-            {showCard && (
-              <div className="absolute right-4 top-16 z-40">
+        {/* Docked inspector panel */}
+        <div className="w-[272px] shrink-0">
+          <AnimatePresence mode="wait" initial={false}>
+            {inspecting ? (
+              <motion.div
+                key="card"
+                ref={panelRef}
+                initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <InspectCardDemo
                   data={heroDemoInspectData}
-                  showCopiedFlash={showCopied}
+                  showCopiedFlash={phase === "copy"}
                 />
-              </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="empty"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="flex h-full min-h-[280px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-stone-300 px-4 text-center"
+              >
+                <FiMousePointer className="h-5 w-5 text-stone-400" />
+                <p className="text-xs font-medium text-stone-400">
+                  Hover any text to inspect its font
+                </p>
+              </motion.div>
             )}
           </AnimatePresence>
         </div>
-      </BrowserMockup>
-    </div>
+
+        <AnimatedCursor x={cursor.x} y={cursor.y} clicking={clicking} />
+      </div>
+    </BrowserMockup>
   );
 }
