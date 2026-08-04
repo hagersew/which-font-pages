@@ -6,6 +6,13 @@ import { cn } from "@/lib/cn";
 import { staggerContainer, staggerItem } from "@/lib/motion";
 import { motion } from "framer-motion";
 
+const ICON_CHIP_COLORS = [
+  "bg-accent-coral",
+  "bg-accent-amber",
+  "bg-accent-mint",
+  "bg-brand-400",
+] as const;
+
 export function FeaturesSection() {
   return (
     <section
@@ -22,26 +29,32 @@ export function FeaturesSection() {
         />
 
         <motion.div
-          className="grid gap-6 sm:grid-cols-2"
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           variants={staggerContainer}
           initial="initial"
           whileInView="whileInView"
           viewport={{ once: true, margin: "-80px" }}
         >
-          {features.map((feature) => {
+          {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <motion.div key={feature.title} variants={staggerItem}>
-                <div
-                  className={cn(
-                    "glass-card group h-full p-6 transition-all duration-300",
-                    "hover:border-brand-500/30 hover:shadow-lg hover:shadow-brand-600/10",
-                  )}
-                >
-                  <div className="feature-icon-wrap mb-4 transition-transform group-hover:scale-110">
+              <motion.div
+                key={feature.title}
+                variants={staggerItem}
+                className={cn(index === 0 && "lg:col-span-2")}
+              >
+                <div className="glass-card group h-full p-6">
+                  <div
+                    className={cn(
+                      "feature-icon-wrap mb-4 transition-transform group-hover:scale-110 group-hover:-rotate-6",
+                      ICON_CHIP_COLORS[index % ICON_CHIP_COLORS.length],
+                    )}
+                  >
                     <Icon size={20} />
                   </div>
-                  <h3 className="mb-2 text-lg font-semibold">{feature.title}</h3>
+                  <h3 className="mb-2 font-display text-lg font-bold">
+                    {feature.title}
+                  </h3>
                   <p className="text-sm leading-relaxed text-muted">
                     {feature.description}
                   </p>

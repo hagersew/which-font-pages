@@ -3,7 +3,7 @@ import { ogImageAlt, ogImagePath, ogImageSize } from "@/lib/og-image";
 import { ThemeInitScript } from "@/providers/ThemeInitScript";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 
 const ogImage = {
@@ -16,6 +16,12 @@ const ogImage = {
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
@@ -50,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full scroll-smooth`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${bricolage.variable} h-full scroll-smooth`} suppressHydrationWarning>
       <body className="min-h-full bg-background text-foreground antialiased">
         <ThemeInitScript />
         <ThemeProvider>{children}</ThemeProvider>

@@ -94,7 +94,7 @@ export function HeroDemo() {
       <BrowserMockup url="imdb.com/top10">
         <div className="relative min-h-[340px] p-6">
           {/* Fake webpage content */}
-          <div className="mb-4 text-xs font-medium uppercase tracking-wider text-zinc-500">
+          <div className="mb-4 text-xs font-medium uppercase tracking-wider text-stone-400">
             Top 10 on IMDb this week
           </div>
           <div className="relative mb-6 inline-block">
@@ -109,10 +109,10 @@ export function HeroDemo() {
             {["Off Campus", "Dutton Ranch", "Paradise"].map((title) => (
               <div
                 key={title}
-                className="rounded-lg bg-zinc-800/80 p-3"
+                className="rounded-lg bg-white/10 p-3"
               >
-                <div className="mb-2 aspect-[2/3] rounded bg-zinc-700" />
-                <p className="truncate text-xs text-zinc-300">{title}</p>
+                <div className="mb-2 aspect-[2/3] rounded bg-white/15" />
+                <p className="truncate text-xs text-stone-300">{title}</p>
               </div>
             ))}
           </div>

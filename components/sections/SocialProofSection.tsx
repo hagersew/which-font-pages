@@ -1,62 +1,95 @@
 "use client";
 
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { stats, testimonials, trustedBy } from "@/content/landing";
+import {
+  CHROME_STORE_REVIEWS_URL,
+  stats,
+  testimonials,
+} from "@/content/landing";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { cn } from "@/lib/cn";
 import { fadeUp, staggerContainer, staggerItem } from "@/lib/motion";
 import { motion } from "framer-motion";
-import { FiStar } from "react-icons/fi";
+import { FiArrowUpRight, FiStar } from "react-icons/fi";
+
+const STAT_CHIP_VARIANTS = [
+  "sticker-coral",
+  "sticker-mint",
+  "sticker-blue",
+] as const;
 
 export function SocialProofSection() {
+  const reduced = useReducedMotion();
+
   return (
     <section className="section-dots border-t border-border-subtle py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <motion.div {...fadeUp} className="mb-12">
           <SectionHeader
-            eyebrow="Social proof"
-            title="Trusted by designers & developers"
-            description="Join thousands who inspect typography faster with Which Font?"
+            eyebrow="User reviews"
+            title="What users are saying"
+            description="Real reviews from the Chrome Web Store — 5.0 average rating."
             align="center"
           />
         </motion.div>
 
         <motion.div
-          className="mb-12 flex flex-wrap justify-center gap-6"
+          className="mb-14 flex flex-wrap items-end justify-center gap-6 md:gap-10"
           variants={staggerContainer}
           initial="initial"
           whileInView="whileInView"
           viewport={{ once: true, margin: "-80px" }}
         >
-          {stats.map((stat) => (
+          {stats.map((stat, index) => (
             <motion.div
               key={stat.label}
               variants={staggerItem}
-              className="glass-card flex min-w-[120px] flex-col items-center px-8 py-5"
+              className="flex flex-col items-center gap-2"
             >
-              <span className="text-2xl font-bold text-brand-400">{stat.value}</span>
-              <span className="text-sm text-muted">{stat.label}</span>
+              <span
+                className={cn(
+                  "sticker px-4 py-1.5 font-display text-2xl normal-case tracking-normal",
+                  STAT_CHIP_VARIANTS[index % STAT_CHIP_VARIANTS.length],
+                )}
+                style={
+                  reduced
+                    ? undefined
+                    : { rotate: `${[-3, 2, -1.5][index % 3]}deg` }
+                }
+              >
+                {stat.value}
+              </span>
+              <span className="text-sm font-medium text-muted">
+                {stat.label}
+              </span>
             </motion.div>
           ))}
         </motion.div>
 
         <motion.div
-          className="mb-12 grid gap-6 md:grid-cols-3"
+          className="mb-12 grid gap-6 md:grid-cols-2"
           variants={staggerContainer}
           initial="initial"
           whileInView="whileInView"
           viewport={{ once: true, margin: "-80px" }}
         >
-          {testimonials.map((t) => (
+          {testimonials.map((t, index) => (
             <motion.blockquote
               key={t.author}
               variants={staggerItem}
               className="glass-card flex h-full flex-col p-6"
+              style={
+                reduced
+                  ? undefined
+                  : { rotate: `${[-1, 0.75, -0.5][index % 3]}deg` }
+              }
             >
-              <div className="mb-3 flex gap-0.5 text-brand-400">
+              <div className="mb-3 flex gap-0.5 text-accent-amber">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <FiStar key={i} size={14} fill="currentColor" />
                 ))}
               </div>
-              <p className="mb-4 flex-1 text-sm leading-relaxed text-foreground/90">
+              <p className="mb-4 flex-1 text-sm leading-relaxed text-ink/90">
                 &ldquo;{t.quote}&rdquo;
               </p>
               <footer>
@@ -69,21 +102,16 @@ export function SocialProofSection() {
           ))}
         </motion.div>
 
-        <motion.div
-          {...fadeUp}
-          className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4"
-        >
-          <span className="text-xs font-medium uppercase tracking-wider text-muted">
-            Trusted by teams at
-          </span>
-          {trustedBy.map((name) => (
-            <span
-              key={name}
-              className="trusted-logo text-sm font-semibold transition-colors"
-            >
-              {name}
-            </span>
-          ))}
+        <motion.div {...fadeUp} className="flex justify-center">
+          <a
+            href={CHROME_STORE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sticker sticker-blue inline-flex items-center gap-1.5"
+          >
+            Read all reviews on the Chrome Web Store
+            <FiArrowUpRight size={14} />
+          </a>
         </motion.div>
       </div>
     </section>

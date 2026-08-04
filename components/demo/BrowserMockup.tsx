@@ -20,7 +20,7 @@ export function BrowserMockup({
         <span className="browser-dot" style={{ background: "#86efac" }} />
         <div className="browser-url">{url}</div>
       </div>
-      <div className="relative overflow-hidden bg-zinc-900">{children}</div>
+      <div className="relative overflow-hidden demo-surface">{children}</div>
     </div>
   );
 }

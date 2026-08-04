@@ -17,6 +17,11 @@ export function HeroSection() {
     offset: ['start start', 'end start'],
   });
   const demoY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 40]);
+  const demoRotate = useTransform(
+    scrollYProgress,
+    [0, 0.6],
+    [reduced ? 0 : -1, 0],
+  );
 
   const items = [
     { delay: 0, key: 'badge' },
@@ -32,63 +37,62 @@ export function HeroSection() {
     >
       <div className="hero-glow hero-glow-1" aria-hidden />
       <div className="hero-glow hero-glow-2" aria-hidden />
-      <div className="relative z-[2] mx-auto grid max-w-7xl items-center gap-12 px-4 md:px-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="flex flex-col gap-6">
-          {items.map((item) => (
-            <motion.div
-              key={item.key}
-              initial={reduced ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                ease: easeOut,
-                delay: reduced ? 0 : item.delay,
-              }}
-            >
-              {item.key === 'badge' && (
-                <div className="inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-brand-500/30 bg-brand-600/10 px-3 py-1 text-xs font-medium text-brand-400">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand-400 animate-pulse" />
-                    Available on
-                  </span>
-                  <StoreTextLinks linkClassName="text-brand-400" />
-                </div>
-              )}
-              {item.key === 'heading' && (
-                <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
-                  Identify Any{' '}
-                  <span className="gradient-underline gradient-text">Font</span>{' '}
-                  Instantly
-                </h1>
-              )}
-              {item.key === 'text' && (
-                <p className="max-w-xl text-lg leading-relaxed text-muted md:text-xl">
-                  &ldquo;Which Font?&rdquo; helps developers and designers
-                  instantly inspect fonts, typography, and styling information
-                  directly from any webpage.
-                </p>
-              )}
-              {item.key === 'cta' && (
-                <div className="flex flex-wrap items-center gap-4">
-                  <StoreBadgeLinks variant="light" />
-                  <PrimaryButton
-                    variant="secondary"
-                    className="px-6 py-3 text-base"
-                    onClick={() =>
-                      document
-                        .getElementById('how-it-works')
-                        ?.scrollIntoView({ behavior: 'smooth' })
-                    }
-                  >
-                    See How It Works
-                  </PrimaryButton>
-                </div>
-              )}
-            </motion.div>
-          ))}
-        </div>
+      <div className="relative z-[2] mx-auto flex max-w-5xl flex-col items-center gap-8 px-4 text-center md:px-6">
+        {items.map((item) => (
+          <motion.div
+            key={item.key}
+            className="flex flex-col items-center"
+            initial={reduced ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.55,
+              ease: easeOut,
+              delay: reduced ? 0 : item.delay,
+            }}
+          >
+            {item.key === 'badge' && (
+              <span className="sticker sticker-blue">
+                <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
+                Available on
+                <StoreTextLinks linkClassName="underline underline-offset-2" />
+              </span>
+            )}
+            {item.key === 'heading' && (
+              <h1 className="font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-ink md:text-6xl lg:text-7xl">
+                Identify Any{' '}
+                <span className="squiggle-underline">Font</span> Instantly
+              </h1>
+            )}
+            {item.key === 'text' && (
+              <p className="max-w-xl text-lg leading-relaxed text-muted md:text-xl">
+                &ldquo;Which Font?&rdquo; helps developers and designers
+                instantly inspect fonts, typography, and styling information
+                directly from any webpage.
+              </p>
+            )}
+            {item.key === 'cta' && (
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <StoreBadgeLinks />
+                <PrimaryButton
+                  variant="secondary"
+                  className="px-6 py-3 text-base"
+                  onClick={() =>
+                    document
+                      .getElementById('how-it-works')
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                >
+                  See How It Works
+                </PrimaryButton>
+              </div>
+            )}
+          </motion.div>
+        ))}
 
-        <motion.div style={{ y: demoY }}>
+        <motion.div
+          className="mt-6 w-full max-w-5xl"
+          style={{ y: demoY, rotate: demoRotate }}
+        >
           <HeroDemo />
         </motion.div>
       </div>

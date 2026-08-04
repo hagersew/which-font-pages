@@ -6,6 +6,7 @@ import { FinalCTASection } from "@/components/sections/FinalCTASection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { ProductShowcaseSection } from "@/components/sections/ProductShowcaseSection";
+import { SocialProofSection } from "@/components/sections/SocialProofSection";
 import { TypographyShowcaseSection } from "@/components/sections/TypographyShowcaseSection";
 
 export default function Home() {
@@ -17,8 +18,11 @@ export default function Home() {
         <HeroSection />
         <HowItWorksSection />
         <FeaturesSection />
+        <div className="wavy-divider" aria-hidden />
         <ProductShowcaseSection />
         <TypographyShowcaseSection />
+        <div className="wavy-divider" aria-hidden />
+        <SocialProofSection />
         <FinalCTASection />
       </main>
       <Footer />

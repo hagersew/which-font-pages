@@ -21,18 +21,16 @@ const sizeConfig: Record<
 
 const linkVariantClasses: Record<Variant, string> = {
   default: cn(
-    'cursor-pointer rounded-lg p-1.5',
-    'ring-1 ring-border-subtle bg-surface-muted/60',
-    'transition-all duration-200 ease-out',
-    'hover:scale-[1.04] hover:bg-hover hover:ring-brand-500/35 hover:shadow-md hover:shadow-brand-600/10',
-    'active:scale-[0.98] active:shadow-sm',
+    'cursor-pointer rounded-lg border-2 border-ink bg-surface p-1.5 shadow-chunky-sm',
+    'transition-all duration-150 ease-out',
+    'hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-chunky',
+    'active:translate-x-0.5 active:translate-y-0.5 active:shadow-none',
   ),
   light: cn(
-    'cursor-pointer rounded-lg p-1.5',
-    'ring-1 ring-white/20 bg-white/5',
-    'transition-all duration-200 ease-out',
-    'hover:scale-[1.04] hover:bg-white/15 hover:ring-white/45 hover:shadow-lg hover:shadow-black/25',
-    'active:scale-[0.98] active:shadow-md',
+    'cursor-pointer rounded-lg border-2 border-white/50 bg-white/10 p-1.5',
+    'transition-all duration-150 ease-out',
+    'hover:-translate-y-0.5 hover:bg-white/20 hover:border-white/70',
+    'active:translate-y-0.5 active:bg-white/15',
   ),
 };
 
@@ -66,7 +64,7 @@ export function StoreBadgeLinks({
             className={cn(
               'inline-flex shrink-0',
               linkVariantClasses[variant],
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper',
             )}
             aria-label={store.alt}
           >

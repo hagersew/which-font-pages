@@ -12,6 +12,11 @@ import { FiType } from "react-icons/fi";
 
 const CSS_LINES = cssSnippet.trim().split("\n");
 const STAT_VALUES = ["Inter", "14px", "400"] as const;
+const STAT_CHIP_VARIANTS = [
+  "sticker-coral",
+  "sticker-mint",
+  "sticker-blue",
+] as const;
 
 export function TypographyShowcaseSection() {
   const reduced = useReducedMotion();
@@ -41,7 +46,7 @@ export function TypographyShowcaseSection() {
   }, [inView, reduced]);
 
   return (
-    <section className="border-t border-border-subtle bg-background/40 py-16 backdrop-blur-sm md:py-24">
+    <section className="border-t border-border-subtle py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <motion.div {...fadeUp}>
           <SectionHeader
@@ -179,32 +184,21 @@ export function TypographyShowcaseSection() {
               {(["Family", "Size", "Weight"] as const).map((label, i) => (
                 <motion.div
                   key={label}
-                  className="glass-card p-4 text-center"
-                  initial={{ opacity: 0, y: 16, scale: 0.92 }}
+                  className={cn(
+                    "sticker flex-col items-center gap-0.5 px-4 py-2 text-center normal-case tracking-normal",
+                    STAT_CHIP_VARIANTS[i],
+                  )}
+                  style={{ rotate: `${[-2, 1.5, -1][i]}deg` }}
+                  initial={reduced ? false : { opacity: 0, y: 16, scale: 0.92 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.2 + i * 0.1, duration: 0.45 }}
-                  whileHover={
-                    reduced
-                      ? undefined
-                      : { y: -4, scale: 1.03, transition: { duration: 0.2 } }
-                  }
-                  animate={
-                    reduced
-                      ? undefined
-                      : {
-                          boxShadow: [
-                            "0 0 0 rgba(99, 102, 241, 0)",
-                            "0 8px 24px rgba(99, 102, 241, 0.12)",
-                            "0 0 0 rgba(99, 102, 241, 0)",
-                          ],
-                        }
-                  }
-                  style={{ animationDelay: `${i * 0.8}s` }}
                 >
-                  <p className="text-xs text-muted">{label}</p>
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-wider opacity-70">
+                    {label}
+                  </p>
                   <motion.p
-                    className="mt-1 font-mono text-sm font-semibold text-brand-400"
+                    className="font-mono text-sm font-bold"
                     animate={
                       reduced
                         ? undefined

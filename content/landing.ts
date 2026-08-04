@@ -9,6 +9,8 @@ import {
 export const CHROME_STORE_URL =
   "https://chromewebstore.google.com/detail/which-font/bkjnfjfgcpmiifbmlmcfljigdbmkhppl";
 
+export const CHROME_STORE_REVIEWS_URL = `${CHROME_STORE_URL}/reviews`;
+
 export const FIREFOX_ADDONS_URL =
   "https://addons.mozilla.org/en-US/firefox/addon/whichfont/";
 
@@ -41,7 +43,6 @@ export const storeLinks: StoreLink[] = [
 
 export const SITE_URL = "https://whichfont.hagersew.com";
 
-export const GITHUB_URL = "#";
 export const HAGERSEW_URL = "https://hagersew.com";
 export const PRIVACY_URL = "/privacy-policy/";
 export const CONTACT_EMAIL = "hello@whichfont.hagersew.com";
@@ -52,12 +53,6 @@ export const navLinks = [
   { label: "Showcase", href: "#showcase" },
 ];
 
-/** Header/footer text links to extension listings. */
-export const installNavLinks = storeLinks.map((store) => ({
-  label: store.label,
-  href: store.href,
-}));
-
 export type Feature = {
   title: string;
   description: string;
@@ -66,27 +61,27 @@ export type Feature = {
 
 export const features: Feature[] = [
   {
-    title: "Instantly Identify Fonts",
+    title: "Name That Font, Instantly",
     description:
-      "Hover over any element and instantly discover its font family, weight, size, spacing, and styling properties.",
+      "Hover any text and get its font family, weight, size, spacing, and color — no devtools spelunking required.",
     icon: FiZap,
   },
   {
-    title: "Elegant Floating Inspector",
+    title: "A Delightful Floating Inspector",
     description:
-      "A clean, non-intrusive popup card displays all typography details in a beautiful and easy-to-read interface.",
+      "A tidy popup card serves up every typography detail in a clean, glanceable layout that stays out of your way.",
     icon: FiLayers,
   },
   {
-    title: "Made for Modern Workflows",
+    title: "Built for Modern Workflows",
     description:
-      "Designed for frontend developers, UI engineers, and product designers who care about typography precision.",
+      "Made for frontend developers, UI engineers, and product designers who sweat the typographic details.",
     icon: FiMousePointer,
   },
   {
-    title: "Copy CSS Instantly",
+    title: "Copy CSS in One Click",
     description:
-      "Copy font styles, colors, spacing, and computed CSS values with a single click.",
+      "Grab font styles, colors, spacing, and computed CSS values straight to your clipboard. Paste and ship.",
     icon: FiCopy,
   },
 ];
@@ -96,19 +91,19 @@ export const howItWorksSteps = [
     id: 1,
     label: "Activate from toolbar",
     description:
-      "Click the Which Font? icon in your browser toolbar to enter inspection mode.",
+      "One click on the Which Font? icon and you're in inspection mode.",
   },
   {
     id: 2,
     label: "Hover any element",
     description:
-      "Move your cursor over any text or UI element to highlight it with a glowing outline.",
+      "Glide over any text and watch it light up with a glowing outline.",
   },
   {
     id: 3,
     label: "Click to inspect",
     description:
-      "Click an element to open the floating inspector with full typography details.",
+      "Click to pop open the floating inspector with the full type specimen.",
   },
 ];
 
@@ -142,44 +137,31 @@ letter-spacing: -0.01em;
 color: #18181b;`;
 
 export const showcaseBullets = [
-  "Non-intrusive floating inspector that stays out of your way",
-  "Computed typography values you can trust",
+  "A floating inspector that never gets in your way",
+  "Computed typography values you can actually trust",
   "One-click copy for CSS, colors, and spacing",
 ];
 
 export const stats = [
-  { value: "10K+", label: "Installs" },
-  { value: "4.9", label: "Rating" },
+  { value: "5.0", label: "Store rating" },
   { value: "100%", label: "Free" },
+  { value: "0", label: "Data collected" },
 ];
 
+/** Real user reviews from the Chrome Web Store. */
 export const testimonials = [
   {
-    quote: "The easiest way to inspect fonts on the web.",
-    author: "Sarah Chen",
-    role: "Product Designer",
+    quote:
+      "Very clean, does what it says it does, and straightforward UX for multiple font inspection overlays.",
+    author: "Ismael Kedir",
+    role: "Chrome Web Store review · Jun 2026",
   },
   {
     quote:
-      "I use Which Font? daily when building design systems. Copy CSS in one click.",
-    author: "Marcus Rivera",
-    role: "Frontend Engineer",
+      "I love how this helps me quickly understand how other websites are designed and built. It's easy to use, the UI looks great, and it's been really useful for both design inspiration and development.",
+    author: "samuel hadush",
+    role: "Chrome Web Store review · Jun 2026",
   },
-  {
-    quote:
-      "Finally a typography inspector that feels as polished as the tools I already love.",
-    author: "Elena Kowalski",
-    role: "UI Engineer",
-  },
-];
-
-export const trustedBy = [
-  "Linear",
-  "Vercel",
-  "Figma",
-  "Raycast",
-  "Framer",
-  "Arc",
 ];
 
 export const demoInspectData = {
