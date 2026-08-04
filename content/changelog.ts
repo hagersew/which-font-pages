@@ -13,7 +13,7 @@ export type ChangelogRelease = {
 
 export const changelogReleases: ChangelogRelease[] = [
   {
-    version: "0.0.3",
+    version: "0.2.0",
     title: "Advanced inspection toolkit",
     date: "2026-08-05",
     sections: [

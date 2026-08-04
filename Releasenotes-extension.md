@@ -1,6 +1,6 @@
 # Release Notes
 
-## 0.0.3 — Advanced inspection toolkit
+## 0.2.0 — Advanced inspection toolkit
 
 ### Page typography audit
 
